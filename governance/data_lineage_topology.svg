@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 820" width="1440" height="820" role="img" aria-label="GridPulse-X 可信数据空间与跨源数据血缘拓扑图">
+  <defs>
+    <!-- 深空蓝背景渐变 -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#040b18"/>
+      <stop offset="50%" stop-color="#08162d"/>
+      <stop offset="100%" stop-color="#050e20"/>
+    </linearGradient>
+
+    <!-- 标题栏渐变 -->
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0b2244" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#0f2d56" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#091c38" stop-opacity="0.95"/>
+    </linearGradient>
+
+    <!-- 卡片深蓝玻璃渐变 -->
+    <linearGradient id="cardDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0d2240" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#08162c" stop-opacity="0.95"/>
+    </linearGradient>
+
+    <!-- 脱敏网关安全青绿渐变 -->
+    <linearGradient id="gateGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b2c3d" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#071d2c" stop-opacity="0.96"/>
+    </linearGradient>
+
+    <!-- 融合沙箱紫蓝科技渐变 -->
+    <linearGradient id="sandboxGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#11224a" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#0b1838" stop-opacity="0.97"/>
+    </linearGradient>
+
+    <!-- 输出价值金青渐变 -->
+    <linearGradient id="outputGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0c2b44" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#081b2e" stop-opacity="0.96"/>
+    </linearGradient>
+
+    <!-- 审计总线渐变 -->
+    <linearGradient id="busGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#082438"/>
+      <stop offset="50%" stop-color="#0d314c"/>
+      <stop offset="100%" stop-color="#082438"/>
+    </linearGradient>
+
+    <!-- 箭头定义 -->
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#fbbf24"/>
+    </marker>
+
+    <!-- 细微网格背景图案 -->
+    <pattern id="techGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1e3a5f" stroke-opacity="0.18" stroke-width="0.8"/>
+    </pattern>
+
+    <!-- 柔和发光滤镜 -->
+    <filter id="softGlow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .font-main { font-family: "Microsoft YaHei", "PingFang SC", "SimHei", "Segoe UI", Arial, sans-serif; }
+    .title-lg { font-size: 23px; font-weight: 700; fill: #f1f5f9; letter-spacing: 0.6px; }
+    .subtitle { font-size: 12.5px; fill: #93c5fd; }
+    .lane-title { font-size: 14.5px; font-weight: 700; fill: #e2e8f0; }
+    .lane-sub { font-size: 11px; fill: #7dd3fc; }
+    .card-title { font-size: 13px; font-weight: 700; fill: #f8fafc; }
+    .card-body { font-size: 11px; fill: #cbd5e1; }
+    .card-meta { font-size: 10.5px; fill: #94a3b8; }
+    .badge-text { font-size: 10.5px; font-weight: 700; }
+    .kpi-num { font-size: 13px; font-weight: 700; fill: #34d399; }
+    .flow-label { font-size: 10.5px; font-weight: 600; fill: #7dd3fc; }
+    .bus-title { font-size: 12.5px; font-weight: 700; fill: #38bdf8; }
+    .bus-item-title { font-size: 12px; font-weight: 700; fill: #f1f5f9; }
+    .bus-item-sub { font-size: 10.5px; fill: #cbd5e1; }
+  </style>
+
+  <!-- 背景底板与科技网格 -->
+  <rect width="1440" height="820" fill="url(#bgGrad)"/>
+  <rect width="1440" height="820" fill="url(#techGrid)"/>
+
+  <!-- ==================== 顶部战略标题栏 ==================== -->
+  <rect x="24" y="16" width="1392" height="72" rx="12" fill="url(#headerGrad)" stroke="#1d4ed8" stroke-opacity="0.55" stroke-width="1.2"/>
+  <rect x="24" y="16" width="6" height="72" rx="3" fill="#38bdf8"/>
+
+  <text x="48" y="47" class="font-main title-lg">GridPulse-X 可信数据空间架构与跨源数据血缘拓扑图</text>
+  <text x="48" y="71" class="font-main subtitle">对标《数据安全法》《个人信息保护法》与国家数据局《可信数据空间发展行动计划》 · 原始数据不出域 · 数据可用不可见 · 用途可控可计量</text>
+
+  <!-- 右上角实时审计绿灯徽章 -->
+  <rect x="975" y="29" width="422" height="46" rx="8" fill="#062825" stroke="#10b981" stroke-width="1.3"/>
+  <circle cx="998" cy="52" r="6" fill="#34d399" filter="url(#softGlow)"/>
+  <text x="1014" y="48" class="font-main" font-size="12" font-weight="700" fill="#6ee7b7">可信空间合规核验：PASS（零 PII 残留）</text>
+  <text x="1014" y="66" class="font-main" font-size="11" fill="#a7f3d0">k-匿名=11(≥5)  |  l-多样性=4(≥3)  |  DP ε=2.0  |  效用 96.88%</text>
+
+  <!-- ==================== 泳道 1：数据源安全域 (x=24..332) ==================== -->
+  <rect x="24" y="106" width="308" height="552" rx="12" fill="#071428" fill-opacity="0.88" stroke="#ef4444" stroke-opacity="0.55" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <rect x="24" y="106" width="308" height="48" rx="12" fill="#18122b" fill-opacity="0.9"/>
+  <text x="40" y="128" class="font-main lane-title">① 数据提供方安全域 (Provider Vault)</text>
+  <text x="40" y="145" class="font-main" font-size="11" fill="#fca5a5">安全红线：L4/L3 原始明文绝不出域</text>
+
+  <!-- 源 1：公共气象 L1 -->
+  <rect x="38" y="168" width="280" height="104" rx="9" fill="url(#cardDark)" stroke="#38bdf8" stroke-width="1.2"/>
+  <rect x="236" y="176" width="72" height="20" rx="10" fill="#0c4a6e" stroke="#38bdf8" stroke-width="0.9"/>
+  <text x="272" y="190" text-anchor="middle" class="font-main badge-text" fill="#7dd3fc">L1 开放级</text>
+  <text x="52" y="191" class="font-main card-title">公共气象开放数据域</text>
+  <text x="52" y="211" class="font-main card-body">来源：东海市气象开放平台（公开口径）</text>
+  <text x="52" y="229" class="font-main card-meta">字段：temp_c, apparent_temp, rainfall, wind,</text>
+  <text x="52" y="245" class="font-main card-meta">solar_irradiance, weather_alert (12,960 行)</text>
+  <text x="52" y="262" class="font-main" font-size="10.5" fill="#38bdf8">特点：无个人隐私，执行标准物理校验与签名</text>
+
+  <!-- 源 2：公共交通 L3->L2 -->
+  <rect x="38" y="286" width="280" height="108" rx="9" fill="url(#cardDark)" stroke="#f59e0b" stroke-width="1.2"/>
+  <rect x="228" y="294" width="80" height="20" rx="10" fill="#451a03" stroke="#f59e0b" stroke-width="0.9"/>
+  <text x="268" y="308" text-anchor="middle" class="font-main badge-text" fill="#fcd34d">L3→L2 受控</text>
+  <text x="52" y="309" class="font-main card-title">公共交通与路网态势域</text>
+  <text x="52" y="329" class="font-main card-body">来源：市公共数据授权运营平台（交管/公交）</text>
+  <text x="52" y="347" class="font-main card-meta">域内准标识：精确秒级时间、6 位 GPS 经纬度</text>
+  <text x="52" y="363" class="font-main card-meta">业务量：TPI 拥堵、ev_flow、积水比例、应急延误</text>
+  <text x="52" y="382" class="font-main" font-size="10.5" fill="#fbbf24">风险防控：防个体轨迹重识别与时空链接攻击</text>
+
+  <!-- 源 3：能源微网 L4->L2 -->
+  <rect x="38" y="408" width="280" height="114" rx="9" fill="url(#cardDark)" stroke="#ef4444" stroke-width="1.2"/>
+  <rect x="228" y="416" width="80" height="20" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="0.9"/>
+  <text x="268" y="430" text-anchor="middle" class="font-main badge-text" fill="#fca5a5">L4→L2 高敏</text>
+  <text x="52" y="431" class="font-main card-title">能源微电网与充换电行业域</text>
+  <text x="52" y="451" class="font-main card-body">来源：电网公司 / 充换电平台自治 Vault</text>
+  <text x="52" y="469" class="font-main card-meta">域内红线 PII：sim_user_id, phone, VIN, meter_no</text>
+  <text x="52" y="485" class="font-main card-meta">聚合量：制冷/EV负荷、风光出力、储能SOC、V2G</text>
+  <text x="52" y="505" class="font-main" font-size="10.5" fill="#f87171">隔离样本：raw_synthetic_sample.csv (500行严禁入模)</text>
+
+  <!-- 源 4：5G 通信 L3->L2 -->
+  <rect x="38" y="536" width="280" height="106" rx="9" fill="url(#cardDark)" stroke="#a855f7" stroke-width="1.2"/>
+  <rect x="228" y="544" width="80" height="20" rx="10" fill="#2e1065" stroke="#a855f7" stroke-width="0.9"/>
+  <text x="268" y="558" text-anchor="middle" class="font-main badge-text" fill="#d8b4fe">L3→L2 行业</text>
+  <text x="52" y="559" class="font-main card-title">5G 基站与边缘算力行业域</text>
+  <text x="52" y="579" class="font-main card-body">来源：通信运营商基站节能自治节点</text>
+  <text x="52" y="597" class="font-main card-meta">指标：telecom_5g_load_mw, telecom_shiftable_mw</text>
+  <text x="52" y="613" class="font-main card-meta">协同机理：极端滞留通信增荷与潮汐休眠弹性</text>
+  <text x="52" y="631" class="font-main" font-size="10.5" fill="#c084fc">控制原则：基站设备拓扑与终端信令永不出域</text>
+
+  <!-- ==================== 泳道 2：可信连接器与脱敏网关 (x=378..688) ==================== -->
+  <rect x="378" y="106" width="310" height="552" rx="12" fill="#061b29" fill-opacity="0.92" stroke="#10b981" stroke-opacity="0.65" stroke-width="1.4"/>
+  <rect x="378" y="106" width="310" height="48" rx="12" fill="#092d3d" fill-opacity="0.95"/>
+  <text x="394" y="128" class="font-main lane-title">② 可信连接器与脱敏网关 (TDS Gateway)</text>
+  <text x="394" y="145" class="font-main" font-size="11" fill="#6ee7b7">privacy_sanitizer.py 四重隐私防火墙</text>
+
+  <!-- Gate 1 -->
+  <rect x="394" y="168" width="278" height="102" rx="9" fill="url(#gateGrad)" stroke="#14b8a6" stroke-width="1.2"/>
+  <rect x="404" y="178" width="54" height="20" rx="5" fill="#0f766e"/>
+  <text x="431" y="192" text-anchor="middle" class="font-main badge-text" fill="#ecfdf5">GATE 1</text>
+  <text x="468" y="193" class="font-main card-title">直接标识符不可逆销毁器</text>
+  <text x="406" y="214" class="font-main card-body">算法：域内临时密钥 HMAC-SHA256 加盐摘要</text>
+  <text x="406" y="232" class="font-main card-meta">动作：彻底移除 user_id / phone / VIN / meter_no</text>
+  <text x="406" y="254" class="font-main kpi-num">实测结果：PII 清除率 100.0% · 原值零可逆</text>
+
+  <!-- Gate 2 -->
+  <rect x="394" y="286" width="278" height="106" rx="9" fill="url(#gateGrad)" stroke="#14b8a6" stroke-width="1.2"/>
+  <rect x="404" y="296" width="54" height="20" rx="5" fill="#0f766e"/>
+  <text x="431" y="310" text-anchor="middle" class="font-main badge-text" fill="#ecfdf5">GATE 2</text>
+  <text x="468" y="311" class="font-main card-title">时空网格泛化与 k/l 匿名器</text>
+  <text x="406" y="332" class="font-main card-body">动作：抹除 6 位 GPS，泛化至 Z01–Z06 + 时段桶</text>
+  <text x="406" y="350" class="font-main card-meta">机制：24 等价类自适应向上泛化与敏感属性多样化</text>
+  <text x="406" y="374" class="font-main kpi-num">实测结果：k_min = 11 (≥5) · l_min = 4 (≥3)</text>
+
+  <!-- Gate 3 -->
+  <rect x="394" y="408" width="278" height="114" rx="9" fill="url(#gateGrad)" stroke="#38bdf8" stroke-width="1.2"/>
+  <rect x="404" y="418" width="54" height="20" rx="5" fill="#0284c7"/>
+  <text x="431" y="432" text-anchor="middle" class="font-main badge-text" fill="#f0f9ff">GATE 3</text>
+  <text x="468" y="433" class="font-main card-title">拉普拉斯差分隐私与守恒器</text>
+  <text x="406" y="454" class="font-main card-body">预算分配：能源 ε=1.2 + 交通 ε=0.8 = 总 ε=2.0</text>
+  <text x="406" y="472" class="font-main card-meta">物理自洽：后处理不变性重构总毛/净负荷(0额外ε)</text>
+  <text x="406" y="490" class="font-main card-meta">权衡评测：实测 ε∈{0.5, 1.0, 2.0, 5.0} 帕累托最优</text>
+  <text x="406" y="510" class="font-main kpi-num">实测结果：效用保留 96.88% · 净负荷 r=0.9999</text>
+
+  <!-- Gate 4 -->
+  <rect x="394" y="538" width="278" height="104" rx="9" fill="#062825" stroke="#34d399" stroke-width="1.4"/>
+  <rect x="404" y="548" width="54" height="20" rx="5" fill="#059669"/>
+  <text x="431" y="562" text-anchor="middle" class="font-main badge-text" fill="#ecfdf5">GATE 4</text>
+  <text x="468" y="563" class="font-main card-title">PII 零残留安检与熔断放行门</text>
+  <text x="406" y="584" class="font-main card-body">全量正则扫描：手机/VIN/电表/用户ID/高精度GPS</text>
+  <text x="406" y="602" class="font-main card-meta">硬策略：任意命中≥1 或越界即 Fail-Closed 拦截</text>
+  <text x="406" y="626" class="font-main kpi-num">核验签章：0 命中 · DCMM 五维质量 100.0/100</text>
+
+  <!-- 网关内部纵向连接箭头 -->
+  <line x1="533" y1="270" x2="533" y2="284" stroke="#34d399" stroke-width="1.6" marker-end="url(#arrowGreen)"/>
+  <line x1="533" y1="392" x2="533" y2="406" stroke="#34d399" stroke-width="1.6" marker-end="url(#arrowGreen)"/>
+  <line x1="533" y1="522" x2="533" y2="536" stroke="#34d399" stroke-width="1.6" marker-end="url(#arrowGreen)"/>
+
+  <!-- ==================== 泳道 3：隐私计算沙箱与融合引擎 (x=734..1056) ==================== -->
+  <rect x="734" y="106" width="322" height="552" rx="12" fill="url(#sandboxGrad)" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1.4"/>
+  <rect x="734" y="106" width="322" height="48" rx="12" fill="#132c5c" fill-opacity="0.95"/>
+  <text x="750" y="128" class="font-main lane-title">③ 隐私计算沙箱与跨源融合引擎</text>
+  <text x="750" y="145" class="font-main lane-sub">Trusted Fusion Sandbox · 数据可用不可见</text>
+
+  <!-- 沙箱上卡：三源脱敏合规资产池 -->
+  <rect x="750" y="168" width="290" height="170" rx="9" fill="#091a34" stroke="#38bdf8" stroke-width="1.1"/>
+  <text x="764" y="190" class="font-main card-title">脱敏三源融合数据池 (12,960 行齐整对齐)</text>
+  <text x="764" y="208" class="font-main card-meta">统一时空主键：(timestamp, zone_id) · 6区 × 2,160h</text>
+
+  <rect x="764" y="218" width="262" height="32" rx="6" fill="#0d2948" stroke="#38bdf8" stroke-opacity="0.6"/>
+  <text x="774" y="238" class="font-main" font-size="11" fill="#bae6fd">weather_meteo_sanitized.csv  [L1 · 10列]</text>
+
+  <rect x="764" y="256" width="262" height="32" rx="6" fill="#0d2948" stroke="#34d399" stroke-opacity="0.6"/>
+  <text x="774" y="276" class="font-main" font-size="11" fill="#a7f3d0">energy_grid_sanitized.csv    [L2 · 16列]</text>
+
+  <rect x="764" y="294" width="262" height="32" rx="6" fill="#0d2948" stroke="#fbbf24" stroke-opacity="0.6"/>
+  <text x="774" y="314" class="font-main" font-size="11" fill="#fde68a">traffic_mobility_sanitized.csv [L2 · 9列]</text>
+
+  <!-- 沙箱中卡：跨源三阶物理融合模型 -->
+  <rect x="750" y="354" width="290" height="136" rx="9" fill="#0c1f3f" stroke="#818cf8" stroke-width="1.2"/>
+  <text x="764" y="376" class="font-main card-title">跨源时空预测与三阶耦合建模</text>
+  <text x="764" y="396" class="font-main card-body">• 气象×能源：高温制冷跃升(6.55x) &amp; 暴雨光伏断崖</text>
+  <text x="764" y="414" class="font-main card-body">• 交通×能源：拥堵快充排队与移动储能 V2G 潜力</text>
+  <text x="764" y="432" class="font-main card-body">• 三阶乘数项：高温×拥堵抢充 / 积水×孤岛化</text>
+  <text x="764" y="452" class="font-main" font-size="11" fill="#a5b4fc">耦合检验：嵌套 F = 1518.44 (p &lt; 0.001 极显著)</text>
+  <text x="764" y="472" class="font-main" font-size="11" font-weight="700" fill="#38bdf8">四组对照消融：Exp1→Exp2/Exp3→Exp4 (SAMI&gt;1)</text>
+
+  <!-- 沙箱下卡：多区联合凸优化调度引擎 -->
+  <rect x="750" y="506" width="290" height="136" rx="9" fill="#0c1f3f" stroke="#22d3ee" stroke-width="1.2"/>
+  <text x="764" y="528" class="font-main card-title">前瞻联合凸优化调度引擎 (LP / MPC)</text>
+  <text x="764" y="548" class="font-main card-body">• 求解器：scipy.optimize.linprog 多区联合优化</text>
+  <text x="764" y="566" class="font-main card-body">• 提前 2–6h 预充储能 + 跨区价格/路径充电引导</text>
+  <text x="764" y="584" class="font-main card-body">• 5G 基站潮汐休眠 + 医院 Z06 一级保电硬约束</text>
+  <text x="764" y="604" class="font-main" font-size="11" fill="#67e8f9">输出形态：仅释放脱敏调度控制指令与宏观 KPI</text>
+  <text x="764" y="624" class="font-main" font-size="10.5" fill="#94a3b8">严禁向下游暴露单用户/单车记录，确保可用不可见</text>
+
+  <!-- 沙箱内部纵向箭头 -->
+  <line x1="895" y1="338" x2="895" y2="352" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrowCyan)"/>
+  <line x1="895" y1="490" x2="895" y2="504" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrowCyan)"/>
+
+  <!-- ==================== 泳道 4：城市韧性协同调度执行层 (x=1102..1416) ==================== -->
+  <rect x="1102" y="106" width="314" height="552" rx="12" fill="#07192c" fill-opacity="0.92" stroke="#fbbf24" stroke-opacity="0.6" stroke-width="1.4"/>
+  <rect x="1102" y="106" width="314" height="48" rx="12" fill="#1b263b" fill-opacity="0.95"/>
+  <text x="1118" y="128" class="font-main lane-title">④ 韧性城市协同调度与价值释放</text>
+  <text x="1118" y="145" class="font-main" font-size="11" fill="#fcd34d">数据要素× 超加性乘数场景闭环 (1+1+1&gt;3)</text>
+
+  <!-- 场景 1 -->
+  <rect x="1118" y="168" width="282" height="104" rx="9" fill="url(#outputGrad)" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="1132" y="191" class="font-main card-title">⚡ 城市微电网前瞻削峰保电</text>
+  <text x="1132" y="212" class="font-main card-body">指令：Z01–Z06 储能提前预充与配变防越限调度</text>
+  <text x="1132" y="230" class="font-main card-meta">情景：应对 42.4°C 热浪与 89.8mm/h 暴雨断崖</text>
+  <text x="1132" y="253" class="font-main" font-size="11" fill="#7dd3fc">价值：大幅压降配变过载风险小时与峰值净负荷</text>
+
+  <!-- 场景 2 -->
+  <rect x="1118" y="286" width="282" height="106" rx="9" fill="url(#outputGrad)" stroke="#34d399" stroke-width="1.2"/>
+  <text x="1132" y="309" class="font-main card-title">🔋 EV 跨区引导与 V2G 移动储能</text>
+  <text x="1132" y="330" class="font-main card-body">指令：动态引导避开积水孤岛站，激活 Z04 V2G</text>
+  <text x="1132" y="348" class="font-main card-meta">协同：化解高温拥堵抢充长尾，缩短排队等候</text>
+  <text x="1132" y="372" class="font-main" font-size="11" fill="#6ee7b7">价值：将拥堵车流转化为可调城市分布式弹性资源</text>
+
+  <!-- 场景 3 -->
+  <rect x="1118" y="408" width="282" height="108" rx="9" fill="url(#outputGrad)" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="1132" y="431" class="font-main card-title">📡 5G 基站潮汐节能与绿电消纳</text>
+  <text x="1132" y="452" class="font-main card-body">指令：科创园 Z02 等基站负荷平移与风光优先消纳</text>
+  <text x="1132" y="470" class="font-main card-meta">机理：非高危时段释放 17%–27% 基站柔性负载</text>
+  <text x="1132" y="494" class="font-main" font-size="11" fill="#d8b4fe">价值：提升新能源消纳率并贡献可核证双碳减排</text>
+
+  <!-- 场景 4 -->
+  <rect x="1118" y="532" width="282" height="110" rx="9" fill="url(#outputGrad)" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="1132" y="555" class="font-main card-title">🚑 生命通道 Z06 / 枢纽 Z05 保通保电</text>
+  <text x="1132" y="576" class="font-main card-body">指令：三甲医院一级保电红线 + 电动公交绿波通行</text>
+  <text x="1132" y="594" class="font-main card-meta">保障：暴雨内涝与复合灾害下优先疏散滞留旅客</text>
+  <text x="1132" y="618" class="font-main" font-size="11" fill="#fcd34d">价值：显著压缩应急通道延误，守护城市生命线</text>
+
+  <!-- ==================== 跨泳道数据血缘连线 ==================== -->
+  <!-- 泳道 1 -> 泳道 2 -->
+  <!-- 气象 L1 经安全通道直达 Gate 4 安检 -->
+  <path d="M 318 220 L 354 220 L 354 585 L 392 585" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arrowCyan)"/>
+  <rect x="333" y="196" width="42" height="18" rx="4" fill="#082f49"/>
+  <text x="354" y="209" text-anchor="middle" class="font-main" font-size="9.5" fill="#7dd3fc">L1校验</text>
+
+  <!-- 交通 L3 -> Gate 2 -->
+  <path d="M 318 340 L 392 340" fill="none" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrowAmber)"/>
+  <!-- 能源 L4 -> Gate 1 -->
+  <path d="M 318 465 L 344 465 L 344 220 L 392 220" fill="none" stroke="#f87171" stroke-width="2" marker-end="url(#arrowCyan)"/>
+  <!-- 5G L3 -> Gate 3 -->
+  <path d="M 318 588 L 364 588 L 364 465 L 392 465" fill="none" stroke="#c084fc" stroke-width="1.8" marker-end="url(#arrowCyan)"/>
+
+  <!-- 泳道 2 -> 泳道 3（通过 Gate 4 安检放行至沙箱资产池） -->
+  <path d="M 672 590 L 710 590 L 710 255 L 748 255" fill="none" stroke="#34d399" stroke-width="2.4" marker-end="url(#arrowGreen)"/>
+  <rect x="688" y="388" width="44" height="58" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="1"/>
+  <text x="710" y="408" text-anchor="middle" class="font-main" font-size="10" font-weight="700" fill="#a7f3d0">合规</text>
+  <text x="710" y="423" text-anchor="middle" class="font-main" font-size="10" font-weight="700" fill="#a7f3d0">脱敏</text>
+  <text x="710" y="438" text-anchor="middle" class="font-main" font-size="10" font-weight="700" fill="#a7f3d0">放行</text>
+
+  <!-- 泳道 3 -> 泳道 4（脱敏控制指令分流下发至 4 大场景） -->
+  <path d="M 1040 574 L 1078 574 L 1078 220 L 1116 220" fill="none" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowCyan)"/>
+  <path d="M 1078 339 L 1116 339" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <path d="M 1078 462 L 1116 462" fill="none" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowCyan)"/>
+  <path d="M 1078 586 L 1116 586" fill="none" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrowAmber)"/>
+
+  <rect x="1056" y="388" width="44" height="58" rx="6" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1"/>
+  <text x="1078" y="408" text-anchor="middle" class="font-main" font-size="10" font-weight="700" fill="#bae6fd">脱敏</text>
+  <text x="1078" y="423" text-anchor="middle" class="font-main" font-size="10" font-weight="700" fill="#bae6fd">调度</text>
+  <text x="1078" y="438" text-anchor="middle" class="font-main" font-size="10" font-weight="700" fill="#bae6fd">指令</text>
+
+  <!-- ==================== 底部：全链路治理与合规审计总线 (y=678..800) ==================== -->
+  <rect x="24" y="678" width="1392" height="122" rx="12" fill="url(#busGrad)" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="1.3"/>
+  <text x="44" y="704" class="font-main bus-title">⑤ 全链路可信治理、合规审计与数据要素价值计量总线（Governance, Usage Control &amp; Audit Bus）</text>
+
+  <!-- 总线连接虚线向上锚定四大泳道 -->
+  <line x1="178" y1="658" x2="178" y2="678" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="3,3"/>
+  <line x1="533" y1="658" x2="533" y2="678" stroke="#34d399" stroke-width="1.4" stroke-dasharray="3,3"/>
+  <line x1="895" y1="658" x2="895" y2="678" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="3,3"/>
+  <line x1="1259" y1="658" x2="1259" y2="678" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="3,3"/>
+
+  <!-- 总线内 4 个治理支撑模块 -->
+  <rect x="42" y="718" width="322" height="68" rx="8" fill="#07192b" stroke="#1e40af" stroke-width="1"/>
+  <text x="56" y="740" class="font-main bus-item-title">数字使用控制合约 (Usage Control)</text>
+  <text x="56" y="758" class="font-main bus-item-sub">公共数据授权运营 + 行业三权分置确权</text>
+  <text x="56" y="775" class="font-main card-meta">限定微网与应急调度用途，禁二次转售与重识别</text>
+
+  <rect x="382" y="718" width="322" height="68" rx="8" fill="#07192b" stroke="#0d9488" stroke-width="1"/>
+  <text x="396" y="740" class="font-main bus-item-title">隐私预算会计总账 (Budget Ledger)</text>
+  <text x="396" y="758" class="font-main bus-item-sub">顺序组合精确记账：ε_spent = 2.0 / 2.0</text>
+  <text x="396" y="775" class="font-main card-meta">含月度熔断上限与 HSM 域内密钥定期轮换</text>
+
+  <rect x="722" y="718" width="322" height="68" rx="8" fill="#07192b" stroke="#0284c7" stroke-width="1"/>
+  <text x="736" y="740" class="font-main bus-item-title">DCMM 五维质量评分卡 (100.0/100)</text>
+  <text x="736" y="758" class="font-main bus-item-sub">完整性·准确性·一致性·及时性·唯一性全满分</text>
+  <text x="736" y="775" class="font-main card-meta">自动化审计证据：data/sanitization_audit.json</text>
+
+  <rect x="1062" y="718" width="336" height="68" rx="8" fill="#07192b" stroke="#d97706" stroke-width="1"/>
+  <text x="1076" y="740" class="font-main bus-item-title">血缘存证、边缘容灾与多方收益分账</text>
+  <text x="1076" y="758" class="font-main bus-item-sub">按跨源边际贡献计量政企分红 + 断网边缘降级</text>
+  <text x="1076" y="775" class="font-main card-meta">声明：演示数据为东海市高保真公开结构仿真集</text>
+</svg>

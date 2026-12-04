@@ -1,0 +1,592 @@
+{
+  "audit_version": "1.0.0",
+  "generated_at_utc": "2026-12-04T13:45:54Z",
+  "project": "GridPulse-X 韧性城市微电网与应急通勤协同调度大脑",
+  "demo_city": "东海市（高保真公开结构脱敏仿真示范城市）",
+  "compliance_status": "PASS",
+  "epsilon": 2.0,
+  "k_anonymity": 11,
+  "l_diversity": 4,
+  "pii_removal_rate_pct": 100.0,
+  "pii_zero_residue_verified": true,
+  "utility_retention_pct": 96.88,
+  "overall_quality_score": 100.0,
+  "data_provenance_declaration": {
+    "source_type": "High-Fidelity Public-Structure Synthetic & Sanitized Dataset",
+    "statement_cn": "本项目全部数据集均基于国家/省市公开统计口径与真实城市热力学-微电网-交通物理耦合机理合成，并经由可信数据空间脱敏管线完成直标识不可逆清除、k-匿名、l-多样性与差分隐私保护。不含任何真实公民个人信息、真实车架号/电表号或涉密政务/电网生产数据。",
+    "legal_frameworks": [
+      "《中华人民共和国数据安全法》",
+      "《中华人民共和国个人信息保护法》",
+      "国家数据局《可信数据空间发展行动计划（2024—2028年）》",
+      "GB/T 37964-2019《信息安全技术 个人信息去标识化指南》"
+    ]
+  },
+  "data_classification_summary": {
+    "weather_meteo_sanitized.csv": {
+      "security_level": "L1（公共开放级）",
+      "rows": 12960,
+      "columns": 10,
+      "sanitization_mode": "公共气象标准核验与空间功能区对齐（无个人敏感字段）"
+    },
+    "energy_grid_sanitized.csv": {
+      "security_level": "L2（行业脱敏聚合级）",
+      "rows": 12960,
+      "columns": 16,
+      "sanitization_mode": "域内时空聚合 + Laplace DP (epsilon=1.2) + 能量守恒后处理不变性"
+    },
+    "traffic_mobility_sanitized.csv": {
+      "security_level": "L2（公共交通脱敏聚合级）",
+      "rows": 12960,
+      "columns": 9,
+      "sanitization_mode": "GPS 网格泛化 + Laplace DP (epsilon=0.8) + 物理边界校验"
+    },
+    "raw_synthetic_sample.csv": {
+      "security_level": "L4（仅域内演示用伪造高敏样本，严禁入模）",
+      "rows": 500,
+      "columns": 14,
+      "sanitization_mode": "HMAC-SHA256 不可逆销毁 + k>=5 匿名 + l>=3 多样性 + Laplace DP"
+    }
+  },
+  "high_sensitivity_sample_audit": {
+    "input_rows": 500,
+    "output_rows": 500,
+    "direct_identifiers_hashed_and_dropped": [
+      "sim_user_id",
+      "sim_phone_raw",
+      "sim_vehicle_vin",
+      "sim_meter_no"
+    ],
+    "quasi_identifiers_generalized": [
+      "sim_gps_lat",
+      "sim_gps_lon",
+      "timestamp",
+      "vehicle_category"
+    ],
+    "hmac_algorithm": "HMAC-SHA256 (salted, ephemeral domain key, non-reversible)",
+    "unique_anon_tokens": 500,
+    "generalization_level_applied": "Level-1 (zone_id + time_slot_bucket + vehicle_macro_class)",
+    "equivalence_classes_count": 24,
+    "k_anonymity_target": 5,
+    "k_anonymity_min_achieved": 11,
+    "k_anonymity_median": 20.0,
+    "k_anonymity_passed": true,
+    "l_diversity_target": 3,
+    "l_diversity_min_achieved": 4,
+    "l_diversity_sensitive_attributes": [
+      "trip_purpose_class",
+      "tariff_tier"
+    ],
+    "l_diversity_passed": true,
+    "pii_removal_rate_pct": 100.0,
+    "dp_epsilon_sample": 2.0,
+    "dp_field_metrics": {
+      "charging_kwh": {
+        "epsilon_allocated": 0.6667,
+        "laplace_scale_b": 6.75,
+        "mae": 7.04,
+        "aggregate_mean_error_pct": 0.124,
+        "pearson_r": 0.8202,
+        "record_utility_retention_pct": 84.03
+      },
+      "trip_duration_min": {
+        "epsilon_allocated": 0.6667,
+        "laplace_scale_b": 7.5,
+        "mae": 7.285,
+        "aggregate_mean_error_pct": 0.523,
+        "pearson_r": 0.8775,
+        "record_utility_retention_pct": 83.09
+      },
+      "battery_soc_arrival_pct": {
+        "epsilon_allocated": 0.6667,
+        "laplace_scale_b": 5.25,
+        "mae": 5.057,
+        "aggregate_mean_error_pct": 0.376,
+        "pearson_r": 0.7422,
+        "record_utility_retention_pct": 84.97
+      }
+    },
+    "sample_mean_utility_retention_pct": 84.03,
+    "dropped_columns_count": 8
+  },
+  "differential_privacy_audit": {
+    "epsilon_total_budget": 2.0,
+    "epsilon_spent_verified": 2.0,
+    "epsilon_energy_L2": 1.2,
+    "epsilon_traffic_L2": 0.8,
+    "epsilon_weather_L1_public": 0.0,
+    "composition_theorem": "Sequential Composition across attributes within L2 domains + Post-Processing Invariance",
+    "overall_utility_retention_pct": 96.88,
+    "min_field_utility_retention_pct": 79.28,
+    "mean_pearson_r_preserved": 0.99839,
+    "energy_field_metrics": {
+      "base_load_mw": {
+        "epsilon": 0.192,
+        "sensitivity_delta_f": 0.015,
+        "laplace_scale_b": 0.07812,
+        "mae": 0.0789,
+        "utility_retention_pct": 99.812,
+        "pearson_r": 0.999963
+      },
+      "cooling_load_mw": {
+        "epsilon": 0.192,
+        "sensitivity_delta_f": 0.012,
+        "laplace_scale_b": 0.0625,
+        "mae": 0.0631,
+        "utility_retention_pct": 99.445,
+        "pearson_r": 0.999971
+      },
+      "ev_charging_load_mw": {
+        "epsilon": 0.264,
+        "sensitivity_delta_f": 0.06,
+        "laplace_scale_b": 0.22727,
+        "mae": 0.2326,
+        "utility_retention_pct": 97.936,
+        "pearson_r": 0.999362
+      },
+      "telecom_5g_load_mw": {
+        "epsilon": 0.144,
+        "sensitivity_delta_f": 0.008,
+        "laplace_scale_b": 0.05556,
+        "mae": 0.0557,
+        "utility_retention_pct": 99.547,
+        "pearson_r": 0.999855
+      },
+      "ev_queue_vehicles": {
+        "epsilon": 0.168,
+        "sensitivity_delta_f": 0.25,
+        "laplace_scale_b": 1.4881,
+        "mae": 1.0103,
+        "utility_retention_pct": 79.283,
+        "pearson_r": 0.995249
+      },
+      "telecom_shiftable_mw": {
+        "epsilon": 0.096,
+        "sensitivity_delta_f": 0.006,
+        "laplace_scale_b": 0.0625,
+        "mae": 0.0612,
+        "utility_retention_pct": 98.037,
+        "pearson_r": 0.997931
+      },
+      "v2g_available_mw": {
+        "epsilon": 0.144,
+        "sensitivity_delta_f": 0.015,
+        "laplace_scale_b": 0.10417,
+        "mae": 0.1041,
+        "utility_retention_pct": 98.449,
+        "pearson_r": 0.999063
+      },
+      "total_net_load_mw_postprocessed": {
+        "epsilon": 0.0,
+        "mae": 0.2727,
+        "utility_retention_pct": 99.621,
+        "pearson_r": 0.999896
+      }
+    },
+    "traffic_field_metrics": {
+      "road_congestion_index": {
+        "epsilon": 0.144,
+        "sensitivity_delta_f": 0.015,
+        "laplace_scale_b": 0.10417,
+        "mae": 0.1023,
+        "utility_retention_pct": 96.799,
+        "pearson_r": 0.995829
+      },
+      "avg_speed_kmh": {
+        "epsilon": 0.128,
+        "sensitivity_delta_f": 0.08,
+        "laplace_scale_b": 0.625,
+        "mae": 0.6296,
+        "utility_retention_pct": 98.135,
+        "pearson_r": 0.995676
+      },
+      "ev_flow_veh_h": {
+        "epsilon": 0.144,
+        "sensitivity_delta_f": 1.0,
+        "laplace_scale_b": 6.94444,
+        "mae": 6.9756,
+        "utility_retention_pct": 99.406,
+        "pearson_r": 0.999893
+      },
+      "transit_bus_demand_pax_h": {
+        "epsilon": 0.112,
+        "sensitivity_delta_f": 1.0,
+        "laplace_scale_b": 8.92857,
+        "mae": 8.835,
+        "utility_retention_pct": 99.752,
+        "pearson_r": 0.99998
+      },
+      "emergency_corridor_delay_min": {
+        "epsilon": 0.144,
+        "sensitivity_delta_f": 0.04,
+        "laplace_scale_b": 0.27778,
+        "mae": 0.2729,
+        "utility_retention_pct": 92.443,
+        "pearson_r": 0.998222
+      },
+      "charging_station_occupancy_pct": {
+        "epsilon": 0.128,
+        "sensitivity_delta_f": 0.12,
+        "laplace_scale_b": 0.9375,
+        "mae": 0.9308,
+        "utility_retention_pct": 97.721,
+        "pearson_r": 0.99661
+      }
+    },
+    "budget_ledger": [
+      {
+        "domain": "energy_grid_L2",
+        "field": "base_load_mw",
+        "sensitivity_delta_f": 0.015,
+        "epsilon": 0.192,
+        "laplace_scale_b": 0.078125
+      },
+      {
+        "domain": "energy_grid_L2",
+        "field": "cooling_load_mw",
+        "sensitivity_delta_f": 0.012,
+        "epsilon": 0.192,
+        "laplace_scale_b": 0.0625
+      },
+      {
+        "domain": "energy_grid_L2",
+        "field": "ev_charging_load_mw",
+        "sensitivity_delta_f": 0.06,
+        "epsilon": 0.264,
+        "laplace_scale_b": 0.227273
+      },
+      {
+        "domain": "energy_grid_L2",
+        "field": "telecom_5g_load_mw",
+        "sensitivity_delta_f": 0.008,
+        "epsilon": 0.144,
+        "laplace_scale_b": 0.055556
+      },
+      {
+        "domain": "energy_grid_L2",
+        "field": "ev_queue_vehicles",
+        "sensitivity_delta_f": 0.25,
+        "epsilon": 0.168,
+        "laplace_scale_b": 1.488095
+      },
+      {
+        "domain": "energy_grid_L2",
+        "field": "telecom_shiftable_mw",
+        "sensitivity_delta_f": 0.006,
+        "epsilon": 0.096,
+        "laplace_scale_b": 0.0625
+      },
+      {
+        "domain": "energy_grid_L2",
+        "field": "v2g_available_mw",
+        "sensitivity_delta_f": 0.015,
+        "epsilon": 0.144,
+        "laplace_scale_b": 0.104167
+      },
+      {
+        "domain": "traffic_mobility_L2",
+        "field": "road_congestion_index",
+        "sensitivity_delta_f": 0.015,
+        "epsilon": 0.144,
+        "laplace_scale_b": 0.104167
+      },
+      {
+        "domain": "traffic_mobility_L2",
+        "field": "avg_speed_kmh",
+        "sensitivity_delta_f": 0.08,
+        "epsilon": 0.128,
+        "laplace_scale_b": 0.625
+      },
+      {
+        "domain": "traffic_mobility_L2",
+        "field": "ev_flow_veh_h",
+        "sensitivity_delta_f": 1.0,
+        "epsilon": 0.144,
+        "laplace_scale_b": 6.944444
+      },
+      {
+        "domain": "traffic_mobility_L2",
+        "field": "transit_bus_demand_pax_h",
+        "sensitivity_delta_f": 1.0,
+        "epsilon": 0.112,
+        "laplace_scale_b": 8.928571
+      },
+      {
+        "domain": "traffic_mobility_L2",
+        "field": "emergency_corridor_delay_min",
+        "sensitivity_delta_f": 0.04,
+        "epsilon": 0.144,
+        "laplace_scale_b": 0.277778
+      },
+      {
+        "domain": "traffic_mobility_L2",
+        "field": "charging_station_occupancy_pct",
+        "sensitivity_delta_f": 0.12,
+        "epsilon": 0.128,
+        "laplace_scale_b": 0.9375
+      }
+    ]
+  },
+  "privacy_utility_tradeoff": [
+    {
+      "epsilon": 0.5,
+      "privacy_protection_tier": "Strict",
+      "domain_aggregate_utility_retention_pct": 88.53,
+      "net_load_mae_mw": 1.0701,
+      "domain_mean_pearson_r": 0.9778,
+      "individual_sample_utility_retention_pct": 47.84
+    },
+    {
+      "epsilon": 1.0,
+      "privacy_protection_tier": "High",
+      "domain_aggregate_utility_retention_pct": 93.93,
+      "net_load_mae_mw": 0.5358,
+      "domain_mean_pearson_r": 0.99382,
+      "individual_sample_utility_retention_pct": 70.63
+    },
+    {
+      "epsilon": 2.0,
+      "privacy_protection_tier": "Balanced_Recommended",
+      "domain_aggregate_utility_retention_pct": 96.88,
+      "net_load_mae_mw": 0.2727,
+      "domain_mean_pearson_r": 0.99839,
+      "individual_sample_utility_retention_pct": 84.03
+    },
+    {
+      "epsilon": 5.0,
+      "privacy_protection_tier": "Relaxed",
+      "domain_aggregate_utility_retention_pct": 98.76,
+      "net_load_mae_mw": 0.108,
+      "domain_mean_pearson_r": 0.99973,
+      "individual_sample_utility_retention_pct": 93.6
+    }
+  ],
+  "pii_zero_residue_scan": {
+    "pii_zero_residue_verified": true,
+    "pii_removal_rate_pct": 100.0,
+    "total_pii_hits_across_outputs": 0,
+    "per_dataset_scan": {
+      "energy_grid_sanitized": {
+        "rows_scanned": 12960,
+        "cols_scanned": 16,
+        "forbidden_columns_found": [],
+        "regex_hits": {
+          "sim_user_id_pattern": 0,
+          "cn_mobile_pattern": 0,
+          "vehicle_vin_pattern": 0,
+          "smart_meter_pattern": 0,
+          "high_precision_gps_pattern": 0
+        },
+        "passed_zero_pii": true
+      },
+      "weather_meteo_sanitized": {
+        "rows_scanned": 12960,
+        "cols_scanned": 10,
+        "forbidden_columns_found": [],
+        "regex_hits": {
+          "sim_user_id_pattern": 0,
+          "cn_mobile_pattern": 0,
+          "vehicle_vin_pattern": 0,
+          "smart_meter_pattern": 0,
+          "high_precision_gps_pattern": 0
+        },
+        "passed_zero_pii": true
+      },
+      "traffic_mobility_sanitized": {
+        "rows_scanned": 12960,
+        "cols_scanned": 9,
+        "forbidden_columns_found": [],
+        "regex_hits": {
+          "sim_user_id_pattern": 0,
+          "cn_mobile_pattern": 0,
+          "vehicle_vin_pattern": 0,
+          "smart_meter_pattern": 0,
+          "high_precision_gps_pattern": 0
+        },
+        "passed_zero_pii": true
+      },
+      "sanitized_sample_preview": {
+        "rows_scanned": 500,
+        "cols_scanned": 9,
+        "forbidden_columns_found": [],
+        "regex_hits": {
+          "sim_user_id_pattern": 0,
+          "cn_mobile_pattern": 0,
+          "vehicle_vin_pattern": 0,
+          "smart_meter_pattern": 0,
+          "high_precision_gps_pattern": 0
+        },
+        "passed_zero_pii": true
+      }
+    }
+  },
+  "data_quality_scorecard": {
+    "overall_quality_score": 100.0,
+    "dimensions": {
+      "completeness": {
+        "score": 100.0,
+        "nan_count": 0,
+        "inf_count": 0,
+        "rows_per_table": 12960
+      },
+      "accuracy": {
+        "score": 100.0,
+        "physical_bounds_pass_rate_pct": 100.0
+      },
+      "consistency": {
+        "score": 100.0,
+        "cross_source_key_aligned": true,
+        "max_gross_load_balance_error_mw": 0.0,
+        "max_net_load_balance_error_mw": 0.0
+      },
+      "timeliness": {
+        "score": 100.0,
+        "hourly_continuity_verified": true,
+        "time_span": "2026-06-01 00:00:00 ~ 2026-08-29 23:00:00 (2,160h × 6 zones)"
+      },
+      "uniqueness": {
+        "score": 100.0,
+        "duplicate_primary_keys": 0
+      }
+    }
+  },
+  "physical_coupling_verification": {
+    "weather_energy_coupling": {
+      "cooling_load_hot_ge35c_mean_mw": 26.77,
+      "cooling_load_mild_le30c_mean_mw": 4.08,
+      "cooling_nonlinear_amplification_ratio": 6.553,
+      "midday_pv_clear_mean_mw": 11.97,
+      "midday_pv_heavy_rain_mean_mw": 3.14,
+      "pv_storm_cliff_drop_pct": 73.75
+    },
+    "third_order_interaction_proof": {
+      "additive_two_source_r2_on_ev_load": 0.9034,
+      "third_order_interaction_r2_on_ev_load": 0.9342,
+      "r2_synergy_gain": 0.0308,
+      "nested_f_statistic": 1518.44,
+      "p_value": 0.0,
+      "statistically_significant_at_0_001": true
+    },
+    "extreme_windows_verified": {
+      "heatwave_max_temp_c": 42.39,
+      "storm_flood_max_rainfall_mm_h": 89.83,
+      "compound_max_temp_c": 41.34,
+      "compound_max_rainfall_mm_h": 82.01,
+      "scenario_row_counts": {
+        "normal": 11088,
+        "heatwave": 864,
+        "compound": 576,
+        "storm_flood": 432
+      }
+    }
+  },
+  "authoritative_zone_adjacency": {
+    "source_module": "governance/src/generate_coupled_city_data.py::ADJACENCY_WEIGHTS",
+    "undirected_edges_9": [
+      [
+        "Z01",
+        "Z02"
+      ],
+      [
+        "Z01",
+        "Z04"
+      ],
+      [
+        "Z01",
+        "Z05"
+      ],
+      [
+        "Z01",
+        "Z06"
+      ],
+      [
+        "Z02",
+        "Z03"
+      ],
+      [
+        "Z02",
+        "Z04"
+      ],
+      [
+        "Z03",
+        "Z04"
+      ],
+      [
+        "Z04",
+        "Z05"
+      ],
+      [
+        "Z05",
+        "Z06"
+      ]
+    ],
+    "directed_spillover_weights": {
+      "Z01": {
+        "Z02": 0.35,
+        "Z04": 0.35,
+        "Z05": 0.15,
+        "Z06": 0.15
+      },
+      "Z02": {
+        "Z01": 0.4,
+        "Z03": 0.4,
+        "Z04": 0.2
+      },
+      "Z03": {
+        "Z02": 0.65,
+        "Z04": 0.35
+      },
+      "Z04": {
+        "Z01": 0.35,
+        "Z02": 0.2,
+        "Z03": 0.15,
+        "Z05": 0.3
+      },
+      "Z05": {
+        "Z01": 0.25,
+        "Z04": 0.45,
+        "Z06": 0.3
+      },
+      "Z06": {
+        "Z01": 0.4,
+        "Z05": 0.6
+      }
+    },
+    "zone_centroids": {
+      "Z01": {
+        "name_cn": "中央商务核",
+        "lat": 31.2304,
+        "lon": 121.4737
+      },
+      "Z02": {
+        "name_cn": "高新科创园",
+        "lat": 31.2055,
+        "lon": 121.592
+      },
+      "Z03": {
+        "name_cn": "东郊工业微网区",
+        "lat": 31.258,
+        "lon": 121.645
+      },
+      "Z04": {
+        "name_cn": "滨江生态居住区",
+        "lat": 31.186,
+        "lon": 121.488
+      },
+      "Z05": {
+        "name_cn": "综合交通枢纽站",
+        "lat": 31.154,
+        "lon": 121.425
+      },
+      "Z06": {
+        "name_cn": "西山应急医疗与民生保障区",
+        "lat": 31.218,
+        "lon": 121.372
+      }
+    }
+  },
+  "storage_duration_alignment": {
+    "historical_csv_soc_baseline_hours": 2.5,
+    "optimizer_resilient_station_rated_hours": 4.0,
+    "alignment_note_cn": "脱敏 CSV 中的 storage_soc_pct 表征传统孤岛态下既有 2.5h 浅配比储能的历史运行基线采样（仅用于预测特征与冷启动初始 SOC）；下游 GridPulse-X 联合调度优化引擎面向韧性城市应急保电统一按行业标准 4.0h 额定储能电站时长（E_cap = 4.0 × storage_power_cap_mw）执行前瞻优化。"
+  }
+}

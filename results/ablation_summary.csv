@@ -1,0 +1,5 @@
+﻿experiment_id,label_cn,feature_count,overall_mae_mw,overall_rmse_mw,overall_mape_pct,overall_r2,extreme_mae_mw,extreme_rmse_mw,extreme_mae_reduction_vs_exp1_pct,extreme_peak_load_mw,peak_load_shaving_pct,overload_risk_hours,overload_risk_reduction_pct,renewable_utilization_pct,renewable_gain_pp,emergency_commute_time_min,emergency_commute_reduction_pct,ev_avg_wait_min,ev_wait_reduction_pct,period_carbon_reduction_tons,annualized_city_carbon_reduction_tons,annualized_economic_benefit_cny_million
+Exp1_EnergyOnly,孤岛模式（仅能源单源）,41,2.5608,3.8707,3.4244,0.97797,3.6783,5.2509,0.0,821.196,0.0,630,0.0,88.13,0.0,24.18,0.0,9.04,0.0,0.0,0.0,0.0
+Exp2_EnergyWeather,双源融合（能源 + 气象）,69,2.4053,3.6269,3.2338,0.98066,3.5171,4.9722,4.38,765.767,6.75,438,30.48,90.25,2.12,22.31,7.73,8.76,3.1,3128.46,20677.44,53.119
+Exp3_EnergyTraffic,双源融合（能源 + 交通）,62,2.3128,3.4169,3.1419,0.98283,3.3945,4.7331,7.72,796.609,2.99,491,22.06,89.26,1.13,21.76,10.01,8.43,6.75,2230.86,15919.8,53.835
+Exp4_GridPulseX_TriFusion,GridPulse-X 三源全融合（能源 × 气象 × 交通）,107,2.0786,3.0296,2.8551,0.9865,3.0316,4.1882,17.58,638.186,22.29,173,72.54,92.49,4.36,19.14,20.84,7.21,20.24,7990.72,42885.09,131.427

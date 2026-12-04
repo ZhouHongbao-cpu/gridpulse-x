@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>GridPulse-X · Autonomous Multi-Source Urban Microgrid & Emergency Mobility Orchestrator</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23040b18'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2322d3ee' stroke-width='3'/%3E%3Cpath d='M35 14L20 35h11l-2 15 15-21H33l2-15z' fill='%2322d3ee'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-left" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-right" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- ==================== Top Strategic Command Header ==================== -->
+    <header class="command-header" role="banner">
+      <div class="header-top-row">
+        <div class="brand-cluster">
+          <div class="brand-emblem" aria-hidden="true">
+            <svg viewBox="0 0 44 44" width="38" height="38">
+              <defs>
+                <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#22d3ee" />
+                  <stop offset="100%" stop-color="#34d399" />
+                </linearGradient>
+              </defs>
+              <polygon points="22,2 40,12 40,32 22,42 4,32 4,12" fill="rgba(34,211,238,0.10)" stroke="url(#brandGrad)" stroke-width="1.8" />
+              <circle cx="22" cy="22" r="11" fill="none" stroke="rgba(56,189,248,0.35)" stroke-width="1" stroke-dasharray="3 2" />
+              <path d="M24 10L14 24h7.5L19.5 34 30 20h-7.5L24 10z" fill="url(#brandGrad)" />
+            </svg>
+          </div>
+          <div class="brand-titles">
+            <div class="brand-title-line">
+              <h1 class="brand-name">GridPulse-X</h1>
+              <span class="brand-sub">Autonomous Urban Microgrid &amp; Emergency Mobility Orchestrator</span>
+            </div>
+            <p class="brand-meta">Pilot Twin: Donghai Metro (6 Functional Zones · Tri-Source Privacy-Preserving Spatiotemporal Coupling · Weather × Mobility × Energy)</p>
+          </div>
+        </div>
+
+        <div class="header-right-cluster">
+          <div class="trust-pill-bar" id="trustPillBar" aria-label="Trusted Data Space Compliance Status">
+            <span class="status-dot status-dot-green" id="complianceDot" aria-hidden="true"></span>
+            <span class="trust-label">Trusted Space</span>
+            <span class="trust-chip" id="hdrComplianceStatus">AUDIT PASS</span>
+            <span class="trust-chip" id="hdrEpsilon">ε = --</span>
+            <span class="trust-chip" id="hdrKAnon">k ≥ --</span>
+            <span class="trust-chip" id="hdrPii">0 PII Leaks</span>
+          </div>
+
+          <div class="header-actions">
+            <button type="button" class="btn-outline-cyan" id="btnOpenTrustModal">Privacy &amp; Lineage</button>
+            <span class="data-mode-tag" id="dataModeTag">Loading...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: 4 Scenarios + 48h Timeline Controls -->
+      <div class="header-control-row">
+        <div class="scenario-group" role="group" aria-label="Extreme Weather & Normal Scenarios">
+          <span class="control-label">Scenario</span>
+          <button type="button" class="scenario-btn" data-scenario="normal">
+            <span class="sc-dot sc-dot-normal"></span>Normal Grid
+          </button>
+          <button type="button" class="scenario-btn" data-scenario="heatwave">
+            <span class="sc-dot sc-dot-heatwave"></span>Heatwave
+          </button>
+          <button type="button" class="scenario-btn" data-scenario="storm_flood">
+            <span class="sc-dot sc-dot-storm"></span>Storm Flood
+          </button>
+          <button type="button" class="scenario-btn is-active" data-scenario="compound">
+            <span class="sc-dot sc-dot-compound"></span>Compound Crisis
+          </button>
+        </div>
+
+        <div class="timeline-group" aria-label="48-Hour Simulation Timeline">
+          <button type="button" class="btn-play" id="btnPlayToggle" aria-pressed="false">▶ Play</button>
+          <button type="button" class="btn-step" id="btnStepPrev" title="Previous Hour" aria-label="Previous Hour">◀</button>
+          <button type="button" class="btn-step" id="btnStepNext" title="Next Hour" aria-label="Next Hour">▶</button>
+          <button type="button" class="btn-speed" id="btnSpeedCycle" title="Playback Speed">1x</button>
+
+          <div class="slider-wrap">
+            <input type="range" id="timeSlider" min="0" max="47" value="24" step="1" aria-label="48h Timeline Scrubber" />
+          </div>
+
+          <div class="sim-clock-readout">
+            <span class="clock-time" id="clockTimestamp">--</span>
+            <span class="clock-step" id="clockHourBadge">T+00h / 48h</span>
+          </div>
+
+          <div class="meteo-mini-bar" id="meteoMiniBar" aria-label="Live Meteorology Telemetry">
+            <span class="meteo-chip" id="meteoTemp">Temp --°C</span>
+            <span class="meteo-chip" id="meteoRain">Rain -- mm/h</span>
+            <span class="meteo-chip" id="meteoSolar">Solar -- W/m²</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="awaiting-banner" id="awaitingBanner" hidden>
+      <div class="awaiting-inner">
+        <strong>Awaiting empirical results:</strong>
+        <span id="awaitingDetail">Loading verified JSON telemetry...</span>
+      </div>
+    </section>
+
+    <!-- ==================== Main Cockpit ==================== -->
+    <main class="dashboard-main">
+      <div class="primary-grid">
+        <!-- Left: Interactive 6-Zone Digital Twin Map -->
+        <section class="glass-panel twin-stage-panel" aria-label="Interactive Urban Digital Twin">
+          <div class="panel-head">
+            <div class="panel-title-wrap">
+              <h2 class="panel-title">Donghai Metro Energy-Mobility Coupled Twin</h2>
+              <span class="panel-subtitle" id="scenarioDescLine">Live 6-zone microgrid load, flood congestion, 5G peak shaving &amp; V2G support flows</span>
+            </div>
+
+            <div class="map-mode-switch" role="group" aria-label="Twin Render Mode">
+              <button type="button" class="mode-tab" data-map-mode="exp1">Silo Mode (Exp1)</button>
+              <button type="button" class="mode-tab is-active" data-map-mode="exp4">Tri-Fusion (Exp4)</button>
+            </div>
+          </div>
+
+          <div class="map-legend-bar">
+            <div class="legend-items">
+              <span class="legend-item"><i class="lg-dot lg-safe"></i>Safe (&lt;75%)</span>
+              <span class="legend-item"><i class="lg-dot lg-warn"></i>Alert (75-90%)</span>
+              <span class="legend-item"><i class="lg-dot lg-crit"></i>Overload (≥90%)</span>
+              <span class="legend-item"><i class="lg-line lg-v2g"></i>V2G / Storage</span>
+              <span class="legend-item"><i class="lg-line lg-ev"></i>EV Redirect &amp; Greenwave</span>
+              <span class="legend-item"><i class="lg-dot lg-flood"></i>Flooded</span>
+            </div>
+            <div class="map-alert-chip" id="mapLiveStatusChip">All 6 Substations Safe</div>
+          </div>
+
+          <div class="twin-canvas-frame" id="twinCanvasFrame">
+            <svg id="cityMapSvg" viewBox="0 0 820 440" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Six-zone urban energy and mobility digital twin topology">
+              <defs>
+                <linearGradient id="riverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#07284a" stop-opacity="0.92" />
+                  <stop offset="50%" stop-color="#0b4674" stop-opacity="0.88" />
+                  <stop offset="100%" stop-color="#062544" stop-opacity="0.95" />
+                </linearGradient>
+                <linearGradient id="hillGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#0b2938" stop-opacity="0.65" />
+                  <stop offset="100%" stop-color="#071828" stop-opacity="0.20" />
+                </linearGradient>
+                <filter id="neonGlowCyan" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+                <filter id="neonGlowRed" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="7" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+                <pattern id="mapSubGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(56,189,248,0.06)" stroke-width="1" />
+                </pattern>
+              </defs>
+
+              <rect x="0" y="0" width="820" height="440" fill="url(#mapSubGrid)" />
+
+              <path d="M 0,0 L 245,0 L 210,72 L 170,132 L 115,175 L 0,190 Z" fill="url(#hillGrad)" stroke="rgba(52,211,153,0.16)" stroke-width="1" />
+              <text x="18" y="24" class="geo-label">WESTHILL MEDICAL TIER-1 POWER SHIELD</text>
+
+              <path d="M 630,30 L 820,30 L 820,255 L 655,245 L 605,175 Z" fill="rgba(14,34,64,0.34)" stroke="rgba(56,189,248,0.12)" stroke-width="1" stroke-dasharray="4 4" />
+              <text x="665" y="48" class="geo-label">EAST INDUSTRIAL CORRIDOR</text>
+
+              <path id="donghaiRiver" d="M -10,248 C 115,232 205,274 330,256 C 455,238 550,275 685,296 C 745,305 790,322 830,342 L 830,390 C 775,365 725,350 660,338 C 535,314 452,282 332,299 C 208,317 110,276 -10,294 Z" fill="url(#riverGrad)" stroke="rgba(56,189,248,0.32)" stroke-width="1.2" />
+              <path d="M 10,271 C 130,256 218,294 335,277 C 455,260 548,295 680,317 C 740,327 785,342 818,360" fill="none" stroke="rgba(125,211,252,0.28)" stroke-width="1.2" stroke-dasharray="10 8" class="river-stream-line" />
+              <text x="688" y="348" class="river-label">DONGHAI RIVER</text>
+
+              <g id="corridorsLayer"></g>
+              <g id="zonesLayer"></g>
+
+              <g transform="translate(642, 12)" class="map-compass">
+                <rect x="0" y="0" width="166" height="24" rx="12" fill="rgba(4,11,24,0.78)" stroke="rgba(56,189,248,0.28)" />
+                <text x="83" y="16" text-anchor="middle" class="compass-text" id="mapViewBadge">View: Tri-Fusion Exp4</text>
+              </g>
+            </svg>
+            <canvas id="flowCanvas" class="flow-canvas" aria-hidden="true"></canvas>
+          </div>
+
+          <div class="zone-quick-strip" id="zoneQuickStrip" role="tablist" aria-label="Select Zone Telemetry"></div>
+
+          <div class="zone-inspector" id="zoneInspector" aria-live="polite">
+            <div class="inspector-head">
+              <div class="inspector-title-group">
+                <span class="inspector-zone-id" id="insZoneId">Z06</span>
+                <h3 class="inspector-zone-name" id="insZoneName">WestHill Medical &amp; Shelter</h3>
+                <span class="inspector-tag" id="insZoneRole">Tier-1 Lifeline Grid · Emergency Corridor</span>
+              </div>
+              <button type="button" class="btn-ghost-sm" id="btnOpenZoneModal">48h Zone Deep-Dive</button>
+            </div>
+
+            <div class="inspector-grid">
+              <div class="ins-metric">
+                <span class="ins-label">Zone Net Load (Silo → Fusion)</span>
+                <span class="ins-val" id="insLoadCompare">--</span>
+                <span class="ins-sub" id="insLoadRatio">Ratio --%</span>
+              </div>
+              <div class="ins-metric">
+                <span class="ins-label">Emergency Commute (Silo → Fusion)</span>
+                <span class="ins-val" id="insCommuteCompare">--</span>
+                <span class="ins-sub" id="insCongestion">Congestion -- / Flood --%</span>
+              </div>
+              <div class="ins-metric">
+                <span class="ins-label">Orchestrated Flex Dispatch</span>
+                <span class="ins-val" id="insFlexPower">--</span>
+                <span class="ins-sub" id="insSocWait">SOC --% · EV Wait --m</span>
+              </div>
+              <div class="ins-metric">
+                <span class="ins-label">Zone 48h Cumulative Impact</span>
+                <span class="ins-val" id="insZoneImpact">--</span>
+                <span class="ins-sub" id="insDispatchHint">MPC Orchestrator Active</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right: Split-Screen Silo Exp1 vs Tri-Fusion Exp4 Comparison -->
+        <section class="glass-panel compare-panel" aria-label="Silo vs Tri-Fusion Live Comparison">
+          <div class="panel-head compare-head">
+            <div class="panel-title-wrap">
+              <h2 class="panel-title">Silo Mode vs Tri-Fusion × Live Compare</h2>
+              <span class="panel-subtitle">Identical physical plant &amp; weather shocks under unified zero-bias HiGHS solver</span>
+            </div>
+            <div class="sami-medal" id="samiMedal" title="Super-Additive Multiplier Index">
+              <span class="sami-medal-label">CORE SAMI</span>
+              <strong class="sami-medal-val" id="samiHeadlineVal">--×</strong>
+            </div>
+          </div>
+
+          <div class="split-compare-grid">
+            <article class="mode-column mode-silo" aria-label="Silo Baseline Exp1">
+              <div class="mode-col-header">
+                <span class="mode-badge badge-silo">Exp1 Energy Silo</span>
+                <span class="overload-lamp lamp-safe" id="exp1OverloadLamp">Safe</span>
+              </div>
+              <p class="mode-col-desc">Energy-only telemetry · Blind to weather &amp; road floods</p>
+
+              <div class="kpi-stack">
+                <div class="kpi-box">
+                  <span class="kpi-label">Citywide Net Load</span>
+                  <div class="kpi-value-row">
+                    <strong class="kpi-value text-amber" id="exp1LoadVal">--</strong>
+                    <span class="kpi-unit">MW</span>
+                  </div>
+                  <div class="meter-track"><div class="meter-fill fill-silo" id="exp1LoadBar"></div></div>
+                  <span class="kpi-foot" id="exp1PeakFoot">Scenario Peak -- MW</span>
+                </div>
+
+                <div class="kpi-pair">
+                  <div class="kpi-mini">
+                    <span class="kpi-label">Renewable Util.</span>
+                    <strong class="kpi-mini-val text-amber" id="exp1RenVal">--%</strong>
+                  </div>
+                  <div class="kpi-mini">
+                    <span class="kpi-label">Emergency ETA</span>
+                    <strong class="kpi-mini-val text-red" id="exp1CommuteVal">-- min</strong>
+                  </div>
+                </div>
+
+                <div class="kpi-pair">
+                  <div class="kpi-mini">
+                    <span class="kpi-label">EV Queue Wait</span>
+                    <strong class="kpi-mini-val text-amber" id="exp1EvWaitVal">-- min</strong>
+                  </div>
+                  <div class="kpi-mini">
+                    <span class="kpi-label">Avg Storage SOC</span>
+                    <strong class="kpi-mini-val text-muted" id="exp1SocVal">--%</strong>
+                  </div>
+                </div>
+
+                <div class="kpi-summary-strip strip-silo">
+                  <span>Scenario Overloads</span>
+                  <strong id="exp1ScenarioOverload">-- zone-hrs</strong>
+                </div>
+              </div>
+            </article>
+
+            <article class="mode-column mode-fusion" aria-label="Tri-Fusion Orchestrator Exp4">
+              <div class="mode-col-header">
+                <span class="mode-badge badge-fusion">Exp4 GridPulse-X</span>
+                <span class="overload-lamp lamp-safe" id="exp4OverloadLamp">All Safe</span>
+              </div>
+              <p class="mode-col-desc">Weather × Mobility × Energy · 6h Rolling Convex MPC</p>
+
+              <div class="kpi-stack">
+                <div class="kpi-box">
+                  <span class="kpi-label">Citywide Net Load</span>
+                  <div class="kpi-value-row">
+                    <strong class="kpi-value text-cyan" id="exp4LoadVal">--</strong>
+                    <span class="kpi-unit">MW</span>
+                    <span class="delta-chip chip-good" id="deltaLoadChip">--</span>
+                  </div>
+                  <div class="meter-track"><div class="meter-fill fill-fusion" id="exp4LoadBar"></div></div>
+                  <span class="kpi-foot" id="exp4PeakFoot">Peak Shave --% · Safe Cap -- MW</span>
+                </div>
+
+                <div class="kpi-pair">
+                  <div class="kpi-mini">
+                    <span class="kpi-label">Renewable Util.</span>
+                    <strong class="kpi-mini-val text-emerald" id="exp4RenVal">--%</strong>
+                    <span class="kpi-delta" id="deltaRenChip">+-- pp</span>
+                  </div>
+                  <div class="kpi-mini">
+                    <span class="kpi-label">Emergency ETA</span>
+                    <strong class="kpi-mini-val text-cyan" id="exp4CommuteVal">-- min</strong>
+                    <span class="kpi-delta" id="deltaCommuteChip">- --%</span>
+                  </div>
+                </div>
+
+                <div class="kpi-pair">
+                  <div class="kpi-mini">
+                    <span class="kpi-label">EV Queue Wait</span>
+                    <strong class="kpi-mini-val text-cyan" id="exp4EvWaitVal">-- min</strong>
+                    <span class="kpi-delta" id="deltaEvWaitChip">- --%</span>
+                  </div>
+                  <div class="kpi-mini">
+                    <span class="kpi-label">Avg Storage SOC</span>
+                    <strong class="kpi-mini-val text-emerald" id="exp4SocVal">--%</strong>
+                    <span class="kpi-delta" id="deltaSocHint">Pre-Charge</span>
+                  </div>
+                </div>
+
+                <div class="kpi-summary-strip strip-fusion">
+                  <span>Overload Reduction</span>
+                  <strong id="exp4ScenarioOverload">--</strong>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="impact-banner-grid">
+            <div class="impact-card">
+              <div class="impact-card-top">
+                <span class="impact-label">48h Carbon Avoided</span>
+                <span class="impact-annual" id="annualCarbonBadge">Annual -- tCO₂</span>
+              </div>
+              <div class="impact-val-row">
+                <strong class="impact-val text-emerald" id="cumCarbonVal">--</strong>
+                <span class="impact-unit">tCO₂</span>
+              </div>
+            </div>
+
+            <div class="impact-card">
+              <div class="impact-card-top">
+                <span class="impact-label">48h Direct Value Saved</span>
+                <span class="impact-annual" id="annualEconBadge">Annual $--M USD</span>
+              </div>
+              <div class="impact-val-row">
+                <strong class="impact-val text-gold" id="cumEconVal">--</strong>
+                <span class="impact-unit">k USD eq.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dispatch-feed-card">
+            <div class="dispatch-feed-head">
+              <h3>Live Autonomous Dispatch Decisions</h3>
+              <div class="flex-pills" id="flexResourcePills">
+                <span class="flex-pill" id="pillStorage">BESS -- MW</span>
+                <span class="flex-pill" id="pillV2G">V2G -- MW</span>
+                <span class="flex-pill" id="pill5G">5G Shed -- MW</span>
+                <span class="flex-pill" id="pillEvFlow">EV Shift -- MW</span>
+              </div>
+            </div>
+            <ul class="dispatch-log-list" id="dispatchActionList"></ul>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== Bottom Panorama: 48h Curves + 4-Arm SAMI Proof ==================== -->
+      <div class="secondary-grid">
+        <section class="glass-panel chart-panel" aria-label="48h Dual-Track Curves">
+          <div class="panel-head">
+            <div class="panel-title-wrap">
+              <h2 class="panel-title">48-Hour Dual-Track Trajectory</h2>
+              <span class="panel-subtitle">Click any hour on the chart to jump the live city twin timeline</span>
+            </div>
+            <div class="chart-tab-group" role="tablist" aria-label="Select Time-Series Metric">
+              <button type="button" class="chart-tab is-active" data-chart-metric="load">Net Load</button>
+              <button type="button" class="chart-tab" data-chart-metric="commute">Commute</button>
+              <button type="button" class="chart-tab" data-chart-metric="renewable">Renewables</button>
+              <button type="button" class="chart-tab" data-chart-metric="carbon">CO₂ Saved</button>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="timeseriesChart" class="data-canvas" aria-label="48h dual-track comparison chart"></canvas>
+            <div class="chart-tooltip" id="tsTooltip" hidden></div>
+          </div>
+        </section>
+
+        <section class="glass-panel chart-panel" aria-label="4-Arm Ablation SAMI Ladder">
+          <div class="panel-head">
+            <div class="panel-title-wrap">
+              <h2 class="panel-title">4-Arm Super-Additive Multiplier Proof (1+1+1 &gt; 3)</h2>
+              <span class="panel-subtitle" id="samiFormulaNote">SAMI = Gain(Exp4) / (Gain(Exp2) + Gain(Exp3)) &gt; 1.0</span>
+            </div>
+            <div class="chart-tab-group" role="tablist" aria-label="Select SAMI Dimension">
+              <button type="button" class="chart-tab is-active" data-sami-metric="extreme_mae_reduction">MAE Drop</button>
+              <button type="button" class="chart-tab" data-sami-metric="ev_wait_reduction">EV Wait</button>
+              <button type="button" class="chart-tab" data-sami-metric="emergency_commute_reduction">Commute</button>
+              <button type="button" class="chart-tab" data-sami-metric="peak_load_shaving">Peak Shave</button>
+            </div>
+          </div>
+
+          <div class="ablation-split">
+            <div class="sami-canvas-wrap">
+              <canvas id="samiChart" class="data-canvas" aria-label="4-arm ablation SAMI waterfall"></canvas>
+            </div>
+
+            <div class="ablation-table-wrap">
+              <table class="ablation-table" id="ablationTable">
+                <thead>
+                  <tr>
+                    <th>Ablation Arm</th>
+                    <th>Ext. MAE</th>
+                    <th>Ext. Peak</th>
+                    <th>Overload</th>
+                    <th>Renew.</th>
+                    <th>ETA</th>
+                    <th>Annual Val.</th>
+                  </tr>
+                </thead>
+                <tbody id="ablationTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="command-footer">
+      <span id="footerDataDeclaration">Data Compliance Notice: High-fidelity physics-coupled synthetic benchmark (Donghai Metro, 12,960 zone-hours) sanitized via HMAC-SHA256, k-anonymity (k=11), l-diversity (l=4), and ε=2.0 Laplace Differential Privacy. Zero real personal trajectories used.</span>
+      <span class="footer-right">GridPulse-X · Open-Source Autonomous Urban Resilience Platform (MIT)</span>
+    </footer>
+  </div>
+
+  <!-- ==================== Modal 1: Trusted Data Space & Privacy Pipeline ==================== -->
+  <dialog id="trustDialog" class="command-dialog" aria-labelledby="trustDialogTitle">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div>
+          <h2 id="trustDialogTitle" class="dialog-title">Trusted Data Space Governance &amp; Differential Privacy Audit</h2>
+          <p class="dialog-sub">Usable Yet Invisible · Zero Raw Data Exfiltration · Auditable ε Privacy Accounting</p>
+        </div>
+        <button type="button" class="btn-close-dialog" data-close-dialog="trustDialog" aria-label="Close">✕</button>
+      </div>
+
+      <div class="dialog-body">
+        <div class="audit-kpi-grid" id="auditKpiGrid"></div>
+
+        <div class="pipeline-section">
+          <h3 class="section-heading">4-Stage Privacy-Enhancing Sanitization Pipeline</h3>
+          <div class="pipeline-steps">
+            <div class="pipe-step">
+              <span class="pipe-num">01</span>
+              <strong>Direct PII Eradication</strong>
+              <p>256-bit cryptographically salted HMAC-SHA256 tokenization strips VINs, meter IDs, and user keys; regex scan verifies 0 PII leaks.</p>
+            </div>
+            <div class="pipe-step">
+              <span class="pipe-num">02</span>
+              <strong>Spatiotemporal Generalization</strong>
+              <p>Destroys raw GPS coordinates into 6 urban functional grids &amp; hourly buckets, enforcing k-anonymity (k≥5) and l-diversity (l≥3).</p>
+            </div>
+            <div class="pipe-step">
+              <span class="pipe-num">03</span>
+              <strong>Calibrated Laplace DP</strong>
+              <p>Sequential composition allocates global budget ε=2.0 (Energy 1.2 + Mobility 0.8) using bounded micro-aggregation sensitivity.</p>
+            </div>
+            <div class="pipe-step">
+              <span class="pipe-num">04</span>
+              <strong>Physics Post-Processing</strong>
+              <p>DP post-processing invariance restores exact energy balance (0.0 MW conservation error) at zero additional privacy budget.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="audit-two-col">
+          <div class="audit-card">
+            <h3 class="section-heading">Tri-Source Security Classification (L1–L4)</h3>
+            <table class="audit-table">
+              <thead>
+                <tr>
+                  <th>Dataset</th>
+                  <th>Tier</th>
+                  <th>Rows</th>
+                  <th>Sanitization &amp; Modeling Boundary</th>
+                </tr>
+              </thead>
+              <tbody id="classificationTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="audit-card">
+            <h3 class="section-heading">5D Data Quality Scorecard &amp; ε-Utility Trade-off</h3>
+            <div class="quality-bars" id="qualityBars"></div>
+            <div class="tradeoff-strip" id="tradeoffStrip"></div>
+          </div>
+        </div>
+
+        <div class="provenance-box">
+          <strong>[Transparent Data Provenance Declaration]</strong>
+          <p id="modalProvenanceText">High-fidelity synthetic urban energy-weather-mobility dataset calibrated to metropolitan thermodynamics, PV/wind physics, and queueing dynamics. All 4-arm ablation experiments run deterministically (bit-identical SHA256 across PYTHONHASHSEED) on sanitized aggregate tables only; raw synthetic PII sample never enters modeling.</p>
+          <div class="legal-tags" id="modalLegalTags"></div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== Modal 2: Zone 48h Telemetry Deep-Dive ==================== -->
+  <dialog id="zoneDialog" class="command-dialog dialog-compact" aria-labelledby="zoneDialogTitle">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div>
+          <h2 id="zoneDialogTitle" class="dialog-title">Zone 48-Hour Deep Telemetry &amp; Dispatch Breakdown</h2>
+          <p class="dialog-sub" id="zoneDialogSub">--</p>
+        </div>
+        <button type="button" class="btn-close-dialog" data-close-dialog="zoneDialog" aria-label="Close">✕</button>
+      </div>
+      <div class="dialog-body">
+        <div class="zone-modal-kpis" id="zoneModalKpis"></div>
+        <div class="zone-modal-chart-wrap">
+          <canvas id="zoneDetailChart" class="data-canvas" aria-label="Zone 48h load comparison curve"></canvas>
+        </div>
+        <div class="zone-modal-note" id="zoneModalNote"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="data_bundle.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
